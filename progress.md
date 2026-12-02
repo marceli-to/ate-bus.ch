@@ -1,5 +1,12 @@
 # Progress
 
+## Done: Verlustmeldung auto-reply back on (client request 2026-12-02)
+
+Status: **on `master` (`dece395`), tested locally in MailHog, not deployed.**
+- The passenger gets a confirmation again, with the client's text (`resources/views/emails/lost-and-found-confirmation.blade.php`). Their Statamic placeholders were mapped to our fields: beschreibung → `description`, buslinie → `bus_line`, datum → `date`, uhrzeit → `time`.
+- Reply-To = `LOST_AND_FOUND_EMAIL` (fundgegenstaende@), sender stays noreply@.
+- Deploy: check on production that `MAIL_FROM_ADDRESS=noreply@ate-bus.ch` and that `LOST_AND_FOUND_EMAIL` is unset or fundgegenstaende@ate-bus.ch. Then tell the client it's live.
+
 ## Open: Unfallmeldung (client request 2026-11-26)
 
 Status: **merged into `master` 2026-11-26, not deployed.** Next: staging, then the client tests the flows on the phone.
